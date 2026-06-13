@@ -1,74 +1,82 @@
 # Taha's McGill Degree Planner
 
-A Java Spring Boot web app for planning the McGill **Computer Science Major Concentration (B.A.)**. The app helps a student track required courses, complementary groups, planned courses, completed credits, prerequisite warnings, and overall degree progress.
+This is a Java Spring Boot web app I built to help plan my McGill **Computer Science Major Concentration (B.A.)**. I wanted a project that was connected to my own degree, but still showed practical software development skills like databases, controllers, services, forms, and a clean web interface.
 
-This project is designed as a beginner/intermediate resume project: it is realistic, database-backed, understandable, and built around a real student problem.
+The app lets me track courses I have completed, courses I am currently taking, courses I plan to take, missing required courses, complementary groups, and prerequisite warnings.
 
-## Project Overview
+## Why I Built This
 
-University degree requirements can be difficult to track manually because courses have categories, groups, prerequisites, credit totals, and completion statuses. This app organizes that information into a clean web dashboard.
+Degree requirements can get confusing because courses are split into required courses, complementary groups, foundations, prerequisites, and credit totals. I wanted to build something that solves a real problem I have as a student instead of making a generic beginner project.
 
-The current version is customized for Taha's McGill B.A. Computer Science degree plan. It includes seeded course data, a planner, progress calculations, and feedback messages after user actions.
+This project helped me practice building a full Java web application with Spring Boot while keeping the idea simple enough to understand and explain in an interview.
 
 ## Features
 
-- Dashboard showing completed credits, selected credits, required credits, complementary credits, and progress percentage
-- Course catalog with McGill B.A. Computer Science course data
-- Search by course code, title, or requirement group
-- Add eligible courses to a personal planner
-- Planner page for updating course status and semester
+- Dashboard showing my overall degree progress
+- Course catalog for McGill B.A. Computer Science courses
+- Search by course code, course title, or requirement group
+- Add courses to my personal planner
+- Update a course as completed, in progress, or planned
+- Update the semester for each planned course
 - Remove courses from the planner
-- Progress page with total credits, in-progress credits, planned credits, and remaining credits
-- Complementary group checklist for Groups A, B, C, D, and advanced COMP options
-- Missing required courses list
-- Prerequisite warning system on the Dashboard, Courses page, and Planner page
+- Progress page showing completed, in-progress, planned, and remaining credits
+- Checklist for complementary groups A, B, C, D, and advanced COMP options
+- List of required courses I still need to complete
+- Prerequisite warnings on the dashboard, course catalog, and planner
 - Success and error messages after form submissions
-- Basic form validation for empty semester values
-- H2 database with seeded sample data
-- Clean multi-page layout with a sidebar
+- Basic validation so the semester field cannot be empty
+- Local H2 database with sample course data
 
 ## Tech Stack
 
-- **Java**: Main programming language
-- **Spring Boot**: Java framework used to build and run the web app
-- **Spring MVC**: Handles browser requests through controllers
-- **Spring Data JPA**: Connects Java classes to database tables
-- **Thymeleaf**: Renders dynamic HTML pages using Java data
-- **H2 Database**: Lightweight local database for development
-- **HTML/CSS**: Builds and styles the user interface
-- **Maven**: Manages dependencies and runs the project
+- **Java**: main programming language
+- **Spring Boot**: used to build and run the web app
+- **Spring MVC**: handles page routes and form submissions
+- **Spring Data JPA**: connects Java classes to database tables
+- **Thymeleaf**: displays Java data inside HTML pages
+- **H2 Database**: local database used while developing the app
+- **HTML/CSS**: used for the page structure and styling
+- **Maven**: manages dependencies and runs the project
 
-## Project Architecture
+## How The App Is Organized
 
-The app follows a simple Spring Boot structure:
+The project follows a typical Spring Boot structure:
 
 ```text
 Browser
   -> Controller
   -> Service
   -> Repository
-  -> H2 Database
-  -> Thymeleaf HTML page
+  -> Database
+  -> Thymeleaf page
   -> Browser
 ```
 
-### Main Folders
+In simple terms:
+
+- Controllers decide what happens when a user visits a page or submits a form.
+- Services contain the main app logic, like progress calculations and prerequisite checks.
+- Repositories talk to the database.
+- Models describe the data stored in the database.
+- Thymeleaf templates are the HTML pages shown in the browser.
+
+## Folder Structure
 
 ```text
 src/main/java/com/taha/degree
-  config/       Seeds the database with sample McGill course data
-  controller/   Handles page routes and form submissions
-  model/        Defines database entities like Course and PlannedCourse
-  repository/   Reads and writes database records
-  service/      Contains app logic such as progress and prerequisite checks
+  config/       Adds starter course data to the database
+  controller/   Handles routes like /courses, /planner, and /progress
+  model/        Defines Course, PlannedCourse, and PlanStatus
+  repository/   Provides database access
+  service/      Contains progress and prerequisite logic
 
 src/main/resources
-  templates/    Thymeleaf HTML pages
-  static/css/   CSS styling
+  templates/    HTML pages
+  static/css/   CSS file
   application.properties
 ```
 
-## Important Pages
+## Pages
 
 ```text
 /           Dashboard
@@ -77,31 +85,31 @@ src/main/resources
 /progress   Degree progress tracker
 ```
 
-## How To Run Locally
+## Running The Project Locally
 
 ### Option 1: IntelliJ IDEA
 
 1. Open IntelliJ IDEA.
-2. Open this folder:
+2. Open the project folder:
 
 ```text
 tahas-mcgill-degree-web
 ```
 
-3. Open this file:
+3. Open:
 
 ```text
 src/main/java/com/taha/degree/TahaDegreeApplication.java
 ```
 
-4. Click the green Run button beside the `main` method.
-5. Open your browser and visit:
+4. Run the `main` method.
+5. Open this in your browser:
 
 ```text
 http://localhost:8080
 ```
 
-### Option 2: Terminal With Maven
+### Option 2: Maven
 
 From the project folder, run:
 
@@ -115,27 +123,25 @@ Then open:
 http://localhost:8080
 ```
 
-If `mvn` is not recognized, install Maven or run the app through IntelliJ.
-
 ## Database
 
-The app uses H2, a lightweight local database. Database settings are in:
+This project uses H2, which is a lightweight local database. The database settings are in:
 
 ```text
 src/main/resources/application.properties
 ```
 
-The sample course data is created in:
+The starter McGill course data is created in:
 
 ```text
 src/main/java/com/taha/degree/config/DataSeeder.java
 ```
 
-The app seeds the database only when the course table is empty.
+The app only seeds the course data when the database is empty.
 
 ## Screenshots
 
-Add screenshots here after running the app:
+Screenshots will be added here:
 
 ```text
 screenshots/dashboard.png
@@ -144,54 +150,34 @@ screenshots/planner.png
 screenshots/progress.png
 ```
 
+## What I Learned
+
+While building this project, I practiced:
+
+- Creating a Spring Boot web app from scratch
+- Using controllers, services, repositories, and models
+- Saving and reading data with Spring Data JPA
+- Rendering dynamic pages with Thymeleaf
+- Handling form submissions and redirects
+- Showing success and error messages after user actions
+- Organizing code into separate responsibilities
+- Turning a real-world student problem into a working software project
+
 ## Resume Bullet Points
 
-- Built a Java Spring Boot degree planning web app for tracking McGill B.A. Computer Science requirements, course progress, and prerequisite warnings.
-- Designed database-backed models for courses and planned courses using Spring Data JPA and H2.
-- Implemented multi-page MVC architecture with controllers, services, repositories, and Thymeleaf templates.
-- Added course search, planner updates, form validation, redirect flash messages, and progress calculations.
-- Created a prerequisite warning system reused across dashboard, catalog, and planner pages.
-
-## How To Push To GitHub
-
-From the project folder:
-
-```powershell
-git init
-git add .
-git commit -m "Initial commit for McGill degree planner"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/tahas-mcgill-degree-planner.git
-git push -u origin main
-```
-
-Replace `YOUR_USERNAME` with your GitHub username.
-
-## Deployment Notes
-
-This app is currently best run locally through IntelliJ or Maven.
-
-Possible deployment options later:
-
-- Render
-- Railway
-- Fly.io
-- Azure App Service
-
-For deployment, the app would eventually need:
-
-- A production database instead of local H2
-- Environment-based database settings
-- A build command such as `mvn clean package`
-- A start command for the generated Spring Boot `.jar`
+- Built a Java Spring Boot degree planning web app to track McGill B.A. Computer Science requirements, course progress, and prerequisites.
+- Designed database-backed course and planner models using Spring Data JPA and H2.
+- Implemented MVC structure with controllers, services, repositories, and Thymeleaf templates.
+- Added course search, planner updates, form validation, redirect messages, and progress calculations.
+- Created reusable prerequisite-warning logic across the dashboard, catalog, and planner pages.
 
 ## Future Improvements
 
-- Add user login so each student has their own planner
-- Add term-by-term schedule planning
-- Add prerequisite chain visualization
+- Add user login so each student can have their own planner
+- Add a semester-by-semester schedule view
 - Add GPA or grade tracking
-- Add drag-and-drop semester planning
-- Add export to PDF
-- Add admin page for editing course catalog data
-- Add real McGill course offering terms
+- Add prerequisite chain visualization
+- Add drag-and-drop course planning
+- Add screenshots to the README
+- Deploy the app online
+- Replace H2 with a production database for deployment
