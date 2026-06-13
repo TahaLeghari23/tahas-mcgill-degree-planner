@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress | Taha's McGill Degree</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div>
+      <div class="brand-mark">TM</div>
+      <h1>Taha's McGill Degree</h1>
+      <p th:text="${programName}">Computer Science Major Concentration (B.A.)</p>
+    </div>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/courses">Courses</a>
+      <a href="/planner">Planner</a>
+      <a href="/progress">Progress</a>
+    </nav>
+    <div class="sidebar-note">Requirement progress based on your saved plan.</div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <p class="eyebrow">Progress</p>
+      <h2>Degree Requirement Tracker</h2>
+      <p>See how your selected courses map to the B.A. Computer Science concentration.</p>
+    </header>
+
+    <section class="progress-panel">
+      <div>
+        <span>Total completed progress</span>
+        <strong th:text="${report.completedCredits() + '/' + report.targetCredits()}">9/36</strong>
+      </div>
+      <div class="progress-track">
+        <div th:style="'width:' + ${report.totalPercent()} + '%'"></div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span>Completed</span>
+        <strong th:text="${report.completedCredits()}">9</strong>
+      </article>
+      <article class="stat-card">
+        <span>In progress</span>
+        <strong th:text="${report.inProgressCredits()}">9</strong>
+      </article>
+      <article class="stat-card">
+        <span>Planned</span>
+        <strong th:text="${report.plannedCredits()}">6</strong>
+      </article>
+      <article class="stat-card">
+        <span>Remaining</span>
+        <strong th:text="${report.targetCredits() - report.completedCredits()}">27</strong>
+      </article>
+    </section>
+
+    <section class="two-column">
+      <div class="panel">
+        <h3>Required course credits</h3>
+        <div class="progress-mini">
+          <span th:text="${report.requiredCredits() + '/18 selected'}">9/18 selected</span>
+          <div class="progress-track">
+            <div th:style="'width:' + ${report.requiredPercent()} + '%'"></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Complementary credits</h3>
+        <div class="progress-mini">
+          <span th:text="${report.complementaryCredits() + '/18 selected'}">0/18 selected</span>
+          <div class="progress-track">
+            <div th:style="'width:' + ${report.complementaryPercent()} + '%'"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="two-column">
+      <div class="panel">
+        <h3>Complementary group checklist</h3>
+        <div class="list-stack">
+          <div class="compact-row" th:each="group : ${groupProgress}">
+            <div>
+              <strong th:text="${group.name()}">Group A</strong>
+              <span th:text="${group.statusText()}">Needs one course</span>
+            </div>
+            <span th:text="${group.selectedCredits() + ' cr'}">0 cr</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Remaining required courses</h3>
+        <div class="list-stack">
+          <div class="compact-row" th:each="course : ${remainingRequiredCourses}">
+            <div>
+              <strong th:text="${course.code}">COMP 251</strong>
+              <span th:text="${course.title}">Algorithms and Data Structures</span>
+            </div>
+            <span th:text="${course.credits + ' cr'}">3 cr</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

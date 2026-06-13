@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planner | Taha's McGill Degree</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div>
+      <div class="brand-mark">TM</div>
+      <h1>Taha's McGill Degree</h1>
+      <p th:text="${programName}">Computer Science Major Concentration (B.A.)</p>
+    </div>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/courses">Courses</a>
+      <a href="/planner">Planner</a>
+      <a href="/progress">Progress</a>
+    </nav>
+    <div class="sidebar-note">Courses added from the catalog appear here.</div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <p class="eyebrow">Planner</p>
+      <h2>Your Course Plan</h2>
+      <p>Track completed, in-progress, planned, and unscheduled courses.</p>
+    </header>
+
+    <section class="flash-message success-message" th:if="${successMessage}" th:text="${successMessage}">
+      Planner updated.
+    </section>
+    <section class="flash-message error-message" th:if="${errorMessage}" th:text="${errorMessage}">
+      Planner could not be updated.
+    </section>
+
+    <section class="planner-list">
+      <article class="empty-state" th:if="${plannedCourseWarnings.isEmpty()}">
+        <h3>No courses in your planner yet</h3>
+        <p>Start from the course catalog and add your first McGill CS course.</p>
+        <a href="/courses">Browse courses</a>
+      </article>
+
+      <article class="planner-row" th:each="item : ${plannedCourseWarnings}" th:with="planned=${item.plannedCourse()}">
+        <div>
+          <span class="requirement-pill" th:text="${planned.course.requirementGroup}">Required</span>
+          <strong th:text="${planned.course.code}">COMP 250</strong>
+          <span th:text="${planned.course.title}">Introduction to Computer Science</span>
+          <span th:text="${planned.course.category + ' - ' + planned.course.credits + ' credits'}">Required - 3 credits</span>
+          <em class="warning-text" th:if="${item.hasWarnings()}" th:text="${'Missing prerequisites: ' + item.warningText()}">
+            Missing prerequisites: COMP 250
+          </em>
+        </div>
+        <div class="planner-meta">
+          <span class="status-pill" th:text="${planned.status}">PLANNED</span>
+          <span th:text="${planned.semester}">Fall 2026</span>
+        </div>
+        <div class="planner-actions">
+          <form class="update-form" action="/planner/update" method="post">
+            <input type="hidden" name="plannedCourseId" th:value="${planned.id}">
+            <select name="status">
+              <option th:each="status : ${statuses}"
+                      th:value="${status}"
+                      th:text="${status}"
+                      th:selected="${status == planned.status}">
+                PLANNED
+              </option>
+            </select>
+            <input name="semester" th:value="${planned.semester}" placeholder="Example: Fall 2026">
+            <button type="submit">Update</button>
+          </form>
+          <form action="/planner/remove" method="post">
+            <input type="hidden" name="plannedCourseId" th:value="${planned.id}">
+            <button class="remove-button" type="submit">Remove</button>
+          </form>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses | Taha's McGill Degree</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div>
+      <div class="brand-mark">TM</div>
+      <h1>Taha's McGill Degree</h1>
+      <p th:text="${programName}">Computer Science Major Concentration (B.A.)</p>
+    </div>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/courses">Courses</a>
+      <a href="/planner">Planner</a>
+      <a href="/progress">Progress</a>
+    </nav>
+    <div class="sidebar-note">Course catalog from the H2 database.</div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <p class="eyebrow">Course catalog</p>
+      <h2>McGill B.A. CS Courses</h2>
+      <p>Required courses, complementary groups, foundations, and advanced COMP options.</p>
+    </header>
+
+    <section class="flash-message success-message" th:if="${successMessage}" th:text="${successMessage}">
+      Course added.
+    </section>
+    <section class="flash-message error-message" th:if="${errorMessage}" th:text="${errorMessage}">
+      Course could not be added.
+    </section>
+
+    <form class="search-bar" action="/courses" method="get">
+      <input name="search" th:value="${search}" placeholder="Search by code, title, or group">
+      <button type="submit">Search</button>
+      <a href="/courses">Clear</a>
+    </form>
+
+    <section class="course-grid">
+      <article class="course-card" th:each="course : ${courses}">
+        <div class="course-topline">
+          <span th:text="${course.requirementGroup}">Required</span>
+          <strong th:text="${course.credits + ' credits'}">3 credits</strong>
+        </div>
+        <h3 th:text="${course.code}">COMP 250</h3>
+        <h4 th:text="${course.title}">Introduction to Computer Science</h4>
+        <div class="detail-row">
+          <span>Category</span>
+          <strong th:text="${course.category}">Required</strong>
+        </div>
+        <div class="detail-row">
+          <span>Prerequisites</span>
+          <strong th:text="${course.prerequisites == null ? 'None' : course.prerequisites}">COMP 202</strong>
+        </div>
+        <p class="course-warning"
+           th:if="${courseWarnings[course.id] != null && !courseWarnings[course.id].isBlank()}"
+           th:text="${'Missing before you take this: ' + courseWarnings[course.id]}">
+          Missing before you take this: COMP 250
+        </p>
+        <form class="card-form" action="/courses/add" method="post">
+          <input type="hidden" name="courseId" th:value="${course.id}">
+          <button type="submit" th:disabled="${course.requirementGroup == 'Excluded'}"
+                  th:text="${course.requirementGroup == 'Excluded'} ? 'Not eligible' : 'Add to Planner'">
+            Add to Planner
+          </button>
+        </form>
+      </article>
+    </section>
+  </main>
+</div>
+</body>
+</html>

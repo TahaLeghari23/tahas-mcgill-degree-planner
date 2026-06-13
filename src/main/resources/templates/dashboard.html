@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taha's McGill Degree</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div>
+      <div class="brand-mark">TM</div>
+      <h1>Taha's McGill Degree</h1>
+      <p th:text="${programName}">Computer Science Major Concentration (B.A.)</p>
+    </div>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/courses">Courses</a>
+      <a href="/planner">Planner</a>
+      <a href="/progress">Progress</a>
+    </nav>
+    <div class="sidebar-note">Database-backed dashboard step.</div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <p class="eyebrow">Dashboard</p>
+      <h2>Taha's McGill Degree Planner</h2>
+      <p th:text="${programName + ' - ' + targetCredits + ' credits'}"></p>
+    </header>
+
+    <section class="progress-panel">
+      <div>
+        <span>Concentration progress</span>
+        <strong th:text="${completedCredits + '/' + targetCredits}">9/36</strong>
+      </div>
+      <div class="progress-track">
+        <div th:style="'width:' + ${progressPercent} + '%'"></div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span>Completed credits</span>
+        <strong th:text="${completedCredits}">9</strong>
+      </article>
+      <article class="stat-card">
+        <span>Selected credits</span>
+        <strong th:text="${selectedCredits}">18</strong>
+      </article>
+      <article class="stat-card">
+        <span>Required selected</span>
+        <strong th:text="${requiredCredits}">9/18</strong>
+      </article>
+      <article class="stat-card">
+        <span>Complementary selected</span>
+        <strong th:text="${complementaryCredits}">0/18</strong>
+      </article>
+    </section>
+
+    <section class="alert-panel" th:if="${prerequisiteWarningCount > 0}">
+      <div>
+        <strong th:text="${prerequisiteWarningCount + ' prerequisite warning(s)'}">1 prerequisite warning</strong>
+        <span>Review your planner before registering for these courses.</span>
+      </div>
+      <a href="/planner">Open planner</a>
+    </section>
+
+    <section class="two-column">
+      <div class="panel">
+        <h3>Next planned courses</h3>
+        <div class="list-stack">
+          <div class="compact-row" th:each="planned : ${nextPlannedCourses}">
+            <div>
+              <strong th:text="${planned.course.code}">COMP 251</strong>
+              <span th:text="${planned.course.title}">Algorithms and Data Structures</span>
+            </div>
+            <span th:text="${planned.semester}">Fall 2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Required courses not completed</h3>
+        <div class="list-stack">
+          <div class="compact-row" th:each="course : ${missingRequiredCourses}">
+            <div>
+              <strong th:text="${course.code}">COMP 251</strong>
+              <span th:text="${course.title}">Algorithms and Data Structures</span>
+            </div>
+            <span th:text="${course.credits + ' cr'}">3 cr</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
